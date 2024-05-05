@@ -142,7 +142,7 @@ class AppointmentsController extends Controller
             ];
     
             $notification_arr = [
-                "title" => "daleili",
+                "title" => "cars",
                 "body" => "You have received new Price Request..",  
                 //"click_action" => "https://google.com"
             ];
@@ -548,7 +548,7 @@ class AppointmentsController extends Controller
             ];
     
             $notification_arr = [
-                "title" => "daleili",
+                "title" => "cars",
                 "body" => "You have received new Price Request..",  
                 //"click_action" => "https://google.com"
             ];
