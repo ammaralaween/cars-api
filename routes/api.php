@@ -46,7 +46,7 @@ use App\Http\Controllers\v1\BlogsController;
 
 Route::get('/', function () {
     return [
-        'app' => 'Daleili API by Welb',
+        'app' => 'Cars API by Welb',
         'version' => '1.0.0',
     ];
 });
@@ -68,6 +68,7 @@ Route::prefix('/v1')->group(function () {
     Route::post('uploadImage', [AuthController::class, 'uploadImage']);
     Route::post('auth/verifyEmailForReset', [AuthController::class, 'verifyEmailForReset']);
     Route::get('auth/firebaseauth', [AuthController::class, 'firebaseauth']);
+    
     Route::group(['middleware' => ['jwt', 'jwt.auth']], function () {
 
         Route::post('auth/freelancer_logout', [AuthController::class, 'logout']);
