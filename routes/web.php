@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return [
-        'app' => 'Daleili API by Welb',
+        'app' => 'cars API by Welb',
         'version' => '1.0.0',
     ];
 });
