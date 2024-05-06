@@ -42,7 +42,7 @@ class CarModelsController extends Controller
         return response()->json($response, 200);
     }
 
-    public function getModelById(Request $request){
+    public function getById(Request $request){
         $validator = Validator::make($request->all(), [
             'id' => 'required',
         ]);
