@@ -80,8 +80,10 @@ Route::prefix('/v1')->group(function () {
     Route::get('models/getAll', [CarModelsController::class, 'getAll']);
     Route::get('categories/getAll', [CarCategoriesController::class, 'getAll']);
     Route::get('cars/getAll', [CarsController::class, 'getAll']);
+
     Route::post('models/getByBrandId', [CarModelsController::class, 'getByBrandId']);
     Route::post('categories/getByModelId', [CarCategoriesController::class, 'getByModelId']);
+    Route::post('cars/getByQuery', [CarsController::class, 'getByQuery']);
 
     Route::group(['middleware' => ['jwt', 'jwt.auth']], function () {
 

@@ -79,6 +79,43 @@ class CarsController extends Controller
         return response()->json($response, 200);
     }
 
+    public function getByQuery(Request $request){
+        $validator = Validator::make($request->all(), [
+            // 'brand_id' => 'required',
+        ]);
+        if ($validator->fails()) {
+            $response = [
+                'success' => false,
+                'message' => 'Validation Error.', $validator->errors(),
+                'status'=> 500
+            ];
+            return response()->json($response, 404);
+        }
+
+        // $data = CarModel::where('brand_id', $request->brand_id)->get();
+        $data = CarModel::all();
+        // if($data && $data->cate_id && $data->cate_id !=null){
+        //     $cats = Category::where('id',$data->cate_id)->first();
+        //     $data->web_cates_data = $cats;
+        // }
+
+        if (is_null($data)) {
+            $response = [
+                'success' => false,
+                'message' => 'Data not found.',
+                'status' => 404
+            ];
+            return response()->json($response, 404);
+        }
+
+        $response = [
+            'data'=>$data,
+            'success' => true,
+            'status' => 200,
+        ];
+        return response()->json($response, 200);
+    }
+
     public function update(Request $request){
         $validator = Validator::make($request->all(), [
             'id' => 'required',
