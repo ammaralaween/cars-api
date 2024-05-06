@@ -3,6 +3,8 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\v1\AuthController;
+use App\Http\Controllers\v1\BrandsController;
+
 use App\Http\Controllers\v1\CitiesController;
 use App\Http\Controllers\v1\CategoryController;
 use App\Http\Controllers\v1\FreelancerController;
@@ -68,8 +70,15 @@ Route::prefix('/v1')->group(function () {
     Route::post('uploadImage', [AuthController::class, 'uploadImage']);
     Route::post('auth/verifyEmailForReset', [AuthController::class, 'verifyEmailForReset']);
     Route::get('auth/firebaseauth', [AuthController::class, 'firebaseauth']);
-    
+
     Route::group(['middleware' => ['jwt', 'jwt.auth']], function () {
+
+        // Brands Routes
+        Route::get('brands/getAll', [BrandsController::class, 'getAll']);
+        Route::post('brands/create', [BrandsController::class, 'save']);
+        Route::post('brands/update', [BrandsController::class, 'update']);
+        Route::post('brands/destroy', [BrandsController::class, 'delete']);
+        Route::post('brands/getById', [BrandsController::class, 'getById']);
 
         Route::post('auth/freelancer_logout', [AuthController::class, 'logout']);
         Route::post('auth/user_logout', [AuthController::class, 'logout']);
