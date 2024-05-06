@@ -100,11 +100,11 @@ Route::prefix('/v1')->group(function () {
         Route::post('categories/getById', [CarCategoriesController::class, 'getById']);
 
         // Cars Routes
-        Route::get('cars/getAll', [cars::class, 'getAll']);
-        Route::post('cars/create', [cars::class, 'save']);
-        Route::post('cars/update', [cars::class, 'update']);
-        Route::post('cars/destroy', [cars::class, 'delete']);
-        Route::post('cars/getById', [cars::class, 'getById']);
+        Route::get('cars/getAll', [CarsController::class, 'getAll']);
+        Route::post('cars/create', [CarsController::class, 'save']);
+        Route::post('cars/update', [CarsController::class, 'update']);
+        Route::post('cars/destroy', [CarsController::class, 'delete']);
+        Route::post('cars/getById', [CarsController::class, 'getById']);
 
         // orders Routes
         Route::get('orders/getAll', [OrdersController::class, 'getAll']);
