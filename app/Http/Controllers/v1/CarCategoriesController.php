@@ -77,7 +77,7 @@ class CarCategoriesController extends Controller
         return response()->json($response, 200);
     }
 
-    public function getByBrandId(Request $request){
+    public function getByModelId(Request $request){
         $validator = Validator::make($request->all(), [
             'model_id' => 'required',
         ]);
