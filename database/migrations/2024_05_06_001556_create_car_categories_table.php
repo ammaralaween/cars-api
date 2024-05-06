@@ -13,10 +13,11 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('brands', function (Blueprint $table) {
+        Schema::create('car_categories', function (Blueprint $table) {
             $table->id();
             $table->string('title_ar');
             $table->string('title_en');
+            $table->foreignId("model_id")->nullable()->constrained('models')->onDelete('cascade');
             $table->tinyInteger('active')->default(0);
             $table->timestamps();
         });
@@ -29,6 +30,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('brands');
+        Schema::dropIfExists('categories');
     }
 };
