@@ -4,7 +4,7 @@ namespace App\Http\Controllers\v1;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Models\CarModel;
+use App\Models\Car;
 use Validator;
 use App\Models\Category;
 use DB;
@@ -26,7 +26,7 @@ class CarsController extends Controller
             return response()->json($response, 404);
         }
 
-        $data = CarModel::create($request->all());
+        $data = Car::create($request->all());
         if (is_null($data)) {
             $response = [
             'data'=>$data,
@@ -56,7 +56,7 @@ class CarsController extends Controller
             return response()->json($response, 404);
         }
 
-        $data = CarModel::find($request->id);
+        $data = Car::find($request->id);
         // if($data && $data->cate_id && $data->cate_id !=null){
         //     $cats = Category::where('id',$data->cate_id)->first();
         //     $data->web_cates_data = $cats;
@@ -91,7 +91,7 @@ class CarsController extends Controller
             ];
             return response()->json($response, 404);
         }
-        $data = CarModel::find($request->id)->update($request->all());
+        $data = Car::find($request->id)->update($request->all());
 
         if (is_null($data)) {
             $response = [
@@ -121,7 +121,7 @@ class CarsController extends Controller
             ];
             return response()->json($response, 404);
         }
-        $data = CarModel::find($request->id);
+        $data = Car::find($request->id);
         if ($data) {
             $data->delete();
             $response = [
@@ -140,7 +140,7 @@ class CarsController extends Controller
     }
 
     public function getAll(){
-        $data = CarModel::all();
+        $data = Car::all();
         foreach($data as $loop){
             // if($loop && $loop->cate_id && $loop->cate_id !=null){
             //     $ids = explode(',',$loop->cate_id);
