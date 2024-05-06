@@ -76,31 +76,32 @@ Route::prefix('/v1')->group(function () {
     Route::post('auth/verifyEmailForReset', [AuthController::class, 'verifyEmailForReset']);
     Route::get('auth/firebaseauth', [AuthController::class, 'firebaseauth']);
 
+    Route::get('brands/getAll', [CarBrandsController::class, 'getAll']);
+    Route::get('models/getAll', [CarModelsController::class, 'getAll']);
+    Route::get('categories/getAll', [CarCategoriesController::class, 'getAll']);
+    Route::get('cars/getAll', [CarsController::class, 'getAll']);
+
     Route::group(['middleware' => ['jwt', 'jwt.auth']], function () {
 
         // Brands Routes
-        Route::get('brands/getAll', [CarBrandsController::class, 'getAll']);
         Route::post('brands/create', [CarBrandsController::class, 'save']);
         Route::post('brands/update', [CarBrandsController::class, 'update']);
         Route::post('brands/destroy', [CarBrandsController::class, 'delete']);
         Route::post('brands/getById', [CarBrandsController::class, 'getById']);
 
         // Models Routes
-        Route::get('models/getAll', [CarModelsController::class, 'getAll']);
         Route::post('models/create', [CarModelsController::class, 'save']);
         Route::post('models/update', [CarModelsController::class, 'update']);
         Route::post('models/destroy', [CarModelsController::class, 'delete']);
         Route::post('models/getById', [CarModelsController::class, 'getById']);
 
         // Categories Routes
-        Route::get('categories/getAll', [CarCategoriesController::class, 'getAll']);
         Route::post('categories/create', [CarCategoriesController::class, 'save']);
         Route::post('categories/update', [CarCategoriesController::class, 'update']);
         Route::post('categories/destroy', [CarCategoriesController::class, 'delete']);
         Route::post('categories/getById', [CarCategoriesController::class, 'getById']);
 
         // Cars Routes
-        Route::get('cars/getAll', [CarsController::class, 'getAll']);
         Route::post('cars/create', [CarsController::class, 'save']);
         Route::post('cars/update', [CarsController::class, 'update']);
         Route::post('cars/destroy', [CarsController::class, 'delete']);
