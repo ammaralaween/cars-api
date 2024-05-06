@@ -17,7 +17,7 @@ return new class extends Migration
             $table->id();
             $table->string('title_ar');
             $table->string('title_en');
-            $table->foreignId("model_id")->nullable()->constrained('models')->onDelete('cascade');
+            $table->foreignId("model_id")->nullable()->constrained('car_models')->onDelete('cascade');
             $table->tinyInteger('active')->default(0);
             $table->timestamps();
         });

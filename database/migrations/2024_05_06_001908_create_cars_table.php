@@ -32,9 +32,9 @@ return new class extends Migration
             $table->double('price')->nullable();
             $table->text('images')->nullable();
 
-            $table->foreignId("brand_id")->nullable()->constrained('brands')->onDelete('cascade');
-            $table->foreignId("model_id")->nullable()->constrained('models')->onDelete('cascade');
-            $table->foreignId("category_id")->nullable()->constrained('categories')->onDelete('cascade');
+            $table->foreignId("brand_id")->nullable()->constrained('car_brands')->onDelete('cascade');
+            $table->foreignId("model_id")->nullable()->constrained('car_models')->onDelete('cascade');
+            $table->foreignId("category_id")->nullable()->constrained('car_categories')->onDelete('cascade');
 
             $table->tinyInteger('active')->default(0);
             $table->timestamps();
