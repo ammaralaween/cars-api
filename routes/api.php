@@ -3,7 +3,12 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\v1\AuthController;
+
 use App\Http\Controllers\v1\CarBrandsController;
+use App\Http\Controllers\v1\CarModelsController;
+use App\Http\Controllers\v1\CarCategoriesController;
+use App\Http\Controllers\v1\CarsController;
+use App\Http\Controllers\v1\OrdersController;
 
 use App\Http\Controllers\v1\CitiesController;
 use App\Http\Controllers\v1\CategoryController;
@@ -79,6 +84,36 @@ Route::prefix('/v1')->group(function () {
         Route::post('brands/update', [CarBrandsController::class, 'update']);
         Route::post('brands/destroy', [CarBrandsController::class, 'delete']);
         Route::post('brands/getById', [CarBrandsController::class, 'getById']);
+
+        // Models Routes
+        Route::get('models/getAll', [CarModelsController::class, 'getAll']);
+        Route::post('models/create', [CarModelsController::class, 'save']);
+        Route::post('models/update', [CarModelsController::class, 'update']);
+        Route::post('models/destroy', [CarModelsController::class, 'delete']);
+        Route::post('models/getById', [CarModelsController::class, 'getById']);
+
+        // Categories Routes
+        Route::get('categories/getAll', [CarCategoriesController::class, 'getAll']);
+        Route::post('categories/create', [CarCategoriesController::class, 'save']);
+        Route::post('categories/update', [CarCategoriesController::class, 'update']);
+        Route::post('categories/destroy', [CarCategoriesController::class, 'delete']);
+        Route::post('categories/getById', [CarCategoriesController::class, 'getById']);
+
+        // Cars Routes
+        Route::get('cars/getAll', [cars::class, 'getAll']);
+        Route::post('cars/create', [cars::class, 'save']);
+        Route::post('cars/update', [cars::class, 'update']);
+        Route::post('cars/destroy', [cars::class, 'delete']);
+        Route::post('cars/getById', [cars::class, 'getById']);
+
+        // orders Routes
+        Route::get('orders/getAll', [OrdersController::class, 'getAll']);
+        Route::post('orders/create', [OrdersController::class, 'save']);
+        Route::post('orders/update', [OrdersController::class, 'update']);
+        Route::post('orders/destroy', [OrdersController::class, 'delete']);
+        Route::post('orders/getById', [OrdersController::class, 'getById']);
+
+
 
         Route::post('auth/freelancer_logout', [AuthController::class, 'logout']);
         Route::post('auth/user_logout', [AuthController::class, 'logout']);
