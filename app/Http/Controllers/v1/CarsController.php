@@ -106,8 +106,8 @@ class CarsController extends Controller
             $data->where('category_id', $request->category_id);
         }
 
-        $data->get();
-        
+        $data = $data->get();
+
         // if($data && $data->cate_id && $data->cate_id !=null){
         //     $cats = Category::where('id',$data->cate_id)->first();
         //     $data->web_cates_data = $cats;
