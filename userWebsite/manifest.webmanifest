@@ -1,6 +1,6 @@
 {
-  "name": "Handy Service",
-  "short_name": "Handy Service",
+  "name": "cars",
+  "short_name": "cars",
   "theme_color": "#f00736",
   "background_color": "#fafafa",
   "display": "standalone",

@@ -6,7 +6,7 @@
     "Choose your Location": "اختر موقعك",
     "Get current location": "احصل على الموقع الحالي",
     "Using GPS": "باستخدام GPS",
-    "Home": "مسكن",
+    "Home": "الرئيسية",
     "Shop": "محل",
     "Profile": "الملف الشخصي",
     "Appointment": "ميعاد",
@@ -183,7 +183,7 @@
     "Add Address": "اضف عنوان",
     "Edit": "يحرر",
     "Search Location": "موقع البحث",
-    "Search": "يبحث",
+    "Search": "بحث",
     "Edit Profile": "تعديل الملف الشخصي",
     "Activity": "نشاط",
     "Appointment History": "تاريخ التعيين",
@@ -272,5 +272,9 @@
     "Sorry, an error has occured, Requested page not found!": "عذرا ، لقد حدث خطأ ، الصفحة المطلوبة غير موجودة!",
     "Back": "خلف",
     "Contact Support": "اتصل بالدعم",
-    "Top Handyman": "أعلى بارع"
+    "Top Handyman": "أعلى بارع",
+
+    "Car Brand" : "ماركة السيارة",
+    "Car Model" : "موديل السيارة",
+    "Car Category" : "نوع السيارة"
   }
