@@ -92,8 +92,22 @@ class CarsController extends Controller
             return response()->json($response, 404);
         }
 
-        // $data = Car::where('brand_id', $request->brand_id)->get();
-        $data = Car::all();
+        $data = Car::where('active', '1');
+
+        if (isset($request->brand_id)){
+            $data->where('brand_id', $request->brand_id);
+        }
+
+        if (isset($request->model_id)){
+            $data->where('model_id', $request->model_id);
+        }
+
+        if (isset($request->category_id)){
+            $data->where('category_id', $request->category_id);
+        }
+
+        $data->get();
+        
         // if($data && $data->cate_id && $data->cate_id !=null){
         //     $cats = Category::where('id',$data->cate_id)->first();
         //     $data->web_cates_data = $cats;
