@@ -158,7 +158,7 @@ class BlogsController extends Controller
         $data = DB::table('blogs')
                 ->select('blogs.*')
                 ->where('status',1)
-                ->limit(10)
+                ->limit(3)
                 ->get();
 
         $response = [
