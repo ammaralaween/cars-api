@@ -23,8 +23,8 @@ return new class extends Migration
             $table->string('fuel_type')->nullable();
             $table->integer('seating_capacity')->nullable();
             $table->integer('year_of_manufacture')->nullable();
-            $table->integer('engine_capacity')->nullable();
-            $table->integer('transmission_type')->nullable();
+            $table->string('engine_capacity')->nullable();
+            $table->string('transmission_type')->nullable();
             $table->double('litre_100km')->nullable();
             $table->integer('max_speed')->nullable();
             $table->integer('number_of_cylinder')->nullable();

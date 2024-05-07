@@ -85,6 +85,9 @@ Route::prefix('/v1')->group(function () {
     Route::post('categories/getByModelId', [CarCategoriesController::class, 'getByModelId']);
     Route::post('cars/getByQuery', [CarsController::class, 'getByQuery']);
 
+    Route::post('cars/getById', [CarsController::class, 'getById']);
+
+
     Route::group(['middleware' => ['jwt', 'jwt.auth']], function () {
 
         // Brands Routes
@@ -109,7 +112,6 @@ Route::prefix('/v1')->group(function () {
         Route::post('cars/create', [CarsController::class, 'save']);
         Route::post('cars/update', [CarsController::class, 'update']);
         Route::post('cars/destroy', [CarsController::class, 'delete']);
-        Route::post('cars/getById', [CarsController::class, 'getById']);
 
         // orders Routes
         Route::get('orders/getAll', [OrdersController::class, 'getAll']);
