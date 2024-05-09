@@ -186,6 +186,15 @@ class CarsController extends Controller
 
         $car = $data->first();
 
+        if (!isset($car)){
+            $response = [
+                'success' => false,
+                'message' => 'no_car_available_now',
+                'status' => 404
+            ];
+            return response()->json($response, 500);
+        }
+
         $job = $request->job;
         $carPrice = $car->price;
         $downPayment = $request->down_payment;
@@ -194,16 +203,20 @@ class CarsController extends Controller
         if ($downPayment * 4 < $carPrice){
             $response = [
                 'success' => false,
-                'message' => 'Payment must be at least 25% of the price',
+                'message' => 'payment_25%_at_least',
                 'status' => 404
             ];
-            return response()->json($response, 404);
+            return response()->json($response, 500);
         }
 
         $remainPrice = $carPrice - $downPayment; // factor
         $remainPrice  = $remainPrice  * 1;
 
-        $installment = $remainPrice / $monthsCount;
+        $installment = 0;
+        if($remainPrice > 0){
+            $installment = $remainPrice / $monthsCount;
+            $installment = intval($installment);
+        }
 
         $response = [
             'data'=> $installment,
