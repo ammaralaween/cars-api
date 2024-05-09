@@ -7,6 +7,12 @@
     "Get current location": "احصل على الموقع الحالي",
     "Using GPS": "باستخدام GPS",
     "Home": "الرئيسية",
+    "Home1": "ثيم١",
+    "Home2": "ثيم٢",
+    "Home3": "ثيم٣",
+    "H1": "ثيم١",
+    "H2": "ثيم٢",
+    "H3": "ثيم٣",
     "Shop": "محل",
     "Profile": "الملف الشخصي",
     "Appointment": "ميعاد",
@@ -276,5 +282,18 @@
 
     "Car Brand" : "ماركة السيارة",
     "Car Model" : "موديل السيارة",
-    "Car Category" : "نوع السيارة"
+    "Car Category" : "نوع السيارة",
+    "Year" : "السنة",
+    "Calculator" : "الحاسبة",
+    "Blog" : "المدونه",
+    "About Us" : "عنا",
+    "select Car Brand" : "أختر الماركة",
+    "select Car Model" : "أختر الموديل",
+    "select Car Category" : "أختر النوع",
+    "select Year" : "أختر السنة",
+    "Cars Helps you find the car that looks like you" : " كارز يساعدك في ايجاد سيارة تشبهك",
+    "Cars new cars and special offers" : "السيارات الجديدة والعروض الخاصه",
+    "Discover New Cars" : "أكتشف سيارات جديدة"
+
+
   }
