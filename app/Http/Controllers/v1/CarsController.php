@@ -190,9 +190,9 @@ class CarsController extends Controller
             $response = [
                 'success' => false,
                 'message' => 'no_car_available_now',
-                'status' => 404
+                'status' => 204
             ];
-            return response()->json($response, 500);
+            return response()->json($response, 204);
         }
 
         $job = $request->job;
@@ -204,9 +204,9 @@ class CarsController extends Controller
             $response = [
                 'success' => false,
                 'message' => 'payment_25%_at_least',
-                'status' => 404
+                'status' => 204
             ];
-            return response()->json($response, 500);
+            return response()->json($response, 204);
         }
 
         $remainPrice = $carPrice - $downPayment; // factor
