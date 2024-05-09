@@ -146,12 +146,12 @@ class CarsController extends Controller
         $validator = Validator::make($request->all(), [
             'brand_id' => 'required',
             'model_id' => 'required',
-            'category_id' => 'required',
-            'year_of_manufacture' => 'required',
-            'type' => 'required',
-            'down_payment' => 'required',
+            // 'category_id' => 'required',
+            'year' => 'required',
+            // 'type' => 'required',
             'months' => 'required',
-            
+            'job' => 'required',
+            'down_payment' => 'required',
         ]);
         if ($validator->fails()) {
             $response = [
@@ -180,16 +180,13 @@ class CarsController extends Controller
             $data->where('year_of_manufacture', $request->year);
         }
 
-        if (isset($request->type)){
-            $data->where('type', $request->type);
-        }
-
         if (isset($request->condition)){
             $data->where('condition', $request->condition);
         }
 
         $car = $data->get();
 
+        $job = $request->job;
         $carPrice = $car->price;
         $downPayment = $request->down_payment;
         $monthsCount = $request->months;
