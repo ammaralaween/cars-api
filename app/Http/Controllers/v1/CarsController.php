@@ -106,6 +106,18 @@ class CarsController extends Controller
             $data->where('category_id', $request->category_id);
         }
 
+        if (isset($request->year)){
+            $data->where('year_of_manufacture', $request->year);
+        }
+
+        if (isset($request->type)){
+            $data->where('type', $request->type);
+        }
+
+        if (isset($request->condition)){
+            $data->where('condition', $request->condition);
+        }
+
         $data = $data->get();
 
         // if($data && $data->cate_id && $data->cate_id !=null){
@@ -124,6 +136,80 @@ class CarsController extends Controller
 
         $response = [
             'data'=>$data,
+            'success' => true,
+            'status' => 200,
+        ];
+        return response()->json($response, 200);
+    }
+
+    public function calculateInstallment(Request $request){
+        $validator = Validator::make($request->all(), [
+            'brand_id' => 'required',
+            'model_id' => 'required',
+            'category_id' => 'required',
+            'year_of_manufacture' => 'required',
+            'type' => 'required',
+            'down_payment' => 'required',
+            'months' => 'required',
+            
+        ]);
+        if ($validator->fails()) {
+            $response = [
+                'success' => false,
+                'message' => 'Validation Error.', $validator->errors(),
+                'status'=> 500
+            ];
+            return response()->json($response, 404);
+        }
+
+        $data = Car::where('active', '1');
+
+        if (isset($request->brand_id)){
+            $data->where('brand_id', $request->brand_id);
+        }
+
+        if (isset($request->model_id)){
+            $data->where('model_id', $request->model_id);
+        }
+
+        if (isset($request->category_id)){
+            $data->where('category_id', $request->category_id);
+        }
+
+        if (isset($request->year)){
+            $data->where('year_of_manufacture', $request->year);
+        }
+
+        if (isset($request->type)){
+            $data->where('type', $request->type);
+        }
+
+        if (isset($request->condition)){
+            $data->where('condition', $request->condition);
+        }
+
+        $car = $data->get();
+
+        $carPrice = $car->price;
+        $downPayment = $request->down_payment;
+        $monthsCount = $request->months;
+
+        if ($downPayment * 4 < $carPrice){
+            $response = [
+                'success' => false,
+                'message' => 'Payment must be at least 25% of the price',
+                'status' => 404
+            ];
+            return response()->json($response, 404);
+        }
+
+        $remainPrice = $carPrice - $downPayment; // factor
+        $remainPrice  = $remainPrice  * 1;
+
+        $installment = $remainPrice / $monthsCount;
+
+        $response = [
+            'data'=> $installment,
             'success' => true,
             'status' => 200,
         ];

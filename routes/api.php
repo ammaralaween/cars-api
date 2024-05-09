@@ -84,6 +84,7 @@ Route::prefix('/v1')->group(function () {
     Route::post('models/getByBrandId', [CarModelsController::class, 'getByBrandId']);
     Route::post('categories/getByModelId', [CarCategoriesController::class, 'getByModelId']);
     Route::post('cars/getByQuery', [CarsController::class, 'getByQuery']);
+    Route::post('cars/calculateInstallment', [CarsController::class, 'calculateInstallment']);
 
     Route::post('cars/getById', [CarsController::class, 'getById']);
 
