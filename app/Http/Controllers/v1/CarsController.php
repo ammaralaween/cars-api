@@ -184,7 +184,7 @@ class CarsController extends Controller
             $data->where('condition', $request->condition);
         }
 
-        $car = $data->get();
+        $car = $data->first();
 
         $job = $request->job;
         $carPrice = $car->price;
