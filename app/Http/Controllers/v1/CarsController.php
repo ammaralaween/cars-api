@@ -151,7 +151,7 @@ class CarsController extends Controller
             // 'type' => 'required',
             'months' => 'required',
             'job' => 'required',
-            'down_payment' => 'required|integer',
+            'down_payment' => 'required',
         ]);
         if ($validator->fails()) {
             $response = [
