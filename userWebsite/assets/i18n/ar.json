@@ -10,9 +10,13 @@
     "Home1": "ثيم١",
     "Home2": "ثيم٢",
     "Home3": "ثيم٣",
+    "Home33": "ثيم٣٣",
+    "Home4": "ثيم٤",
     "H1": "ثيم١",
     "H2": "ثيم٢",
     "H3": "ثيم٣",
+    "H33": "ثيم٣٣",
+    "H4": "ثيم٤",
     "Shop": "محل",
     "Profile": "الملف الشخصي",
     "Appointment": "ميعاد",
@@ -293,7 +297,22 @@
     "select Year" : "أختر السنة",
     "Cars Helps you find the car that looks like you" : " كارز يساعدك في ايجاد سيارة تشبهك",
     "Cars new cars and special offers" : "السيارات الجديدة والعروض الخاصه",
-    "Discover New Cars" : "أكتشف سيارات جديدة"
-
-
+    "Discover New Cars" : "أكتشف سيارات جديدة",
+    "no_car_available_now" : "عفوا السيارة غير متوفرة الان",
+    "payment_25%_at_least" : "عفوا المقدم يجب ان يكون اكبر من 25% من سعر السيارة",
+    "Sorry, it will be available soon": "عفوا سيتوفر قريبا",
+    "Brand is Invalid" : "من فضلك اختر البراند",
+    "Model is Invalid" : "من فضلك اختر الموديل",
+    "Catogery is Invalid" : "من فضلك اختر التصنيف",
+    "Year is Invalid" : "من فضلك اختر السنة",
+    "Months is Invalid" : "من فضلك اختر عدد الشهور",
+    "Job is Invalid" : "من فضلك اختر الوظيفه",
+    "downPayment is Invalid" : "من فضلك اختر المقدم",
+    "Latest Offers" : "اخر العروض",
+    "Calculate your car installment" : "احسب قسط السيارة",
+    "Months": "عدد الشهور",
+    "Job":"الوظيفه",
+    "Down Payment": "المقدم",
+    "Calculate Installments": "احسب الاقساط"
+    
   }

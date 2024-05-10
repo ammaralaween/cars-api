@@ -272,7 +272,17 @@
   "Sorry, an error has occured, Requested page not found!": "Sorry, an error has occured, Requested page not found!",
   "Back": "Back",
   "Contact Support": "Contact Support",
-  "Top Handyman": "Top Handyman"
+  "Top Handyman": "Top Handyman",
+  "no_car_available_now" : "Sorry, this car isnt Available Now.",
+  "payment_25%_at_least" : "Sorry, down payment must be 25% at least of the car price",
+  "Brand is Invalid" : "Brand is required",
+  "Model is Invalid" : "Model is required",
+  "Catogery is Invalid" : "Catogery is required",
+  "Year is Invalid" : "Year is required",
+  "Months is Invalid" : "Months is required",
+  "Job is Invalid" : "Job is required",
+  "downPayment is Invalid" : "downPayment is required"
+
 
 
 }
