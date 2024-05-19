@@ -42,7 +42,8 @@ class PagesController extends Controller
     public function save(Request $request){
         $validator = Validator::make($request->all(), [
             'name' => 'required',
-            'content' => 'required',
+            'content_ar' => 'required',
+            'content_en' => 'required',
             'status' => 'required',
             'extra_fields' => 'required',
         ]);

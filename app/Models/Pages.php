@@ -13,7 +13,7 @@ class Pages extends Model
 
     public $timestamps = true; //by default timestamp false
 
-    protected $fillable = ['name','content','status','extra_field'];
+    protected $fillable = ['name','content_ar','content_en','status','extra_field'];
 
     protected $hidden = [
         'updated_at', 'created_at',

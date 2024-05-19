@@ -11,10 +11,14 @@ class BlogsController extends Controller
 {
     public function save(Request $request){
         $validator = Validator::make($request->all(), [
-            'title' => 'required',
-            'short_content' => 'required',
-            'cover' => 'required',
-            'content' => 'required',
+            'title_ar' => 'required',
+            'short_content_ar' => 'required',
+            'cover_ar' => 'required',
+            'content_ar' => 'required',
+            'title_en' => 'required',
+            'short_content_en' => 'required',
+            'cover_en' => 'required',
+            'content_en' => 'required',
             'status' => 'required'
         ]);
         if ($validator->fails()) {
