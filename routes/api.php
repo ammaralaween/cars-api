@@ -8,6 +8,7 @@ use App\Http\Controllers\v1\CarBrandsController;
 use App\Http\Controllers\v1\CarModelsController;
 use App\Http\Controllers\v1\CarCategoriesController;
 use App\Http\Controllers\v1\CarsController;
+use App\Http\Controllers\v1\BookingsController;
 use App\Http\Controllers\v1\OrdersController;
 
 use App\Http\Controllers\v1\CitiesController;
@@ -88,6 +89,7 @@ Route::prefix('/v1')->group(function () {
 
     Route::post('cars/getById', [CarsController::class, 'getById']);
 
+    Route::post('bookings/create', [BookingsController::class, 'save']);
 
     Route::group(['middleware' => ['jwt', 'jwt.auth']], function () {
 
@@ -114,6 +116,12 @@ Route::prefix('/v1')->group(function () {
         Route::post('cars/update', [CarsController::class, 'update']);
         Route::post('cars/destroy', [CarsController::class, 'delete']);
 
+        // Bookings Routes
+        Route::post('bookings/update', [BookingsController::class, 'update']);
+        Route::post('bookings/destroy', [BookingsController::class, 'delete']);
+        Route::get('bookings/getAll', [BookingsController::class, 'getAll']);
+        Route::post('bookings/getById', [BookingsController::class, 'getById']);
+
         // orders Routes
         Route::get('orders/getAll', [OrdersController::class, 'getAll']);
         Route::post('orders/create', [OrdersController::class, 'save']);
@@ -121,7 +129,7 @@ Route::prefix('/v1')->group(function () {
         Route::post('orders/destroy', [OrdersController::class, 'delete']);
         Route::post('orders/getById', [OrdersController::class, 'getById']);
 
-
+        
 
         Route::post('auth/freelancer_logout', [AuthController::class, 'logout']);
         Route::post('auth/user_logout', [AuthController::class, 'logout']);
