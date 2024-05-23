@@ -22,6 +22,7 @@ return new class extends Migration
             $table->foreignId("brand_id")->nullable()->constrained('car_brands')->onDelete('cascade');
             $table->foreignId("model_id")->nullable()->constrained('car_models')->onDelete('cascade');
             $table->foreignId("category_id")->nullable()->constrained('car_categories')->onDelete('cascade');
+            $table->foreignId("car_id")->nullable()->constrained('cars')->onDelete('cascade');
             $table->tinyInteger('active')->default(0);
             $table->string('status')->nullable();
             $table->timestamps();
