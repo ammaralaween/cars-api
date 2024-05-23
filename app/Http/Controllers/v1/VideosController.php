@@ -133,7 +133,7 @@ class VideosController extends Controller
     }
 
     public function getAll(){
-        $data = Video::orderBy('id', 'Desc')->get();
+        $data = Video::where('status', 1)->orderBy('id', 'Desc')->get();
         if (is_null($data)) {
             $response = [
                 'success' => false,
