@@ -10,17 +10,6 @@ use Validator;
 use DB;
 class BookingsController extends Controller
 {
-    // $table->string('phone')->nullable();
-    // $table->string('username')->nullable();
-    // $table->string('email')->nullable();
-    // $table->string('year')->nullable();
-    // $table->foreignId("brand_id")->nullable()->constrained('car_brands')->onDelete('cascade');
-    // $table->foreignId("model_id")->nullable()->constrained('car_models')->onDelete('cascade');
-    // $table->foreignId("category_id")->nullable()->constrained('car_categories')->onDelete('cascade');
-    // $table->foreignId("car_id")->nullable()->constrained('cars')->onDelete('cascade');
-    // $table->tinyInteger('active')->default(0);
-    // $table->string('status')->nullable();
-
     public function save(Request $request){
         $validator = Validator::make($request->all(), [
             'phone' => 'required',
@@ -150,7 +139,7 @@ class BookingsController extends Controller
     }
 
     public function getAll(){
-        $data = Booking::all();
+        $data = Booking::orderBy('id' , 'DESC')->get();
         foreach($data as $loop){
             // if($loop && $loop->cate_id && $loop->cate_id !=null){
             //     $ids = explode(',',$loop->cate_id);

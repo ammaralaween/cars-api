@@ -9,6 +9,7 @@ use App\Http\Controllers\v1\CarModelsController;
 use App\Http\Controllers\v1\CarCategoriesController;
 use App\Http\Controllers\v1\CarsController;
 use App\Http\Controllers\v1\BookingsController;
+use App\Http\Controllers\v1\VideosController;
 use App\Http\Controllers\v1\OrdersController;
 
 use App\Http\Controllers\v1\CitiesController;
@@ -81,6 +82,7 @@ Route::prefix('/v1')->group(function () {
     Route::get('models/getAll', [CarModelsController::class, 'getAll']);
     Route::get('categories/getAll', [CarCategoriesController::class, 'getAll']);
     Route::get('cars/getAll', [CarsController::class, 'getAll']);
+    Route::get('videos/getAll', [VideosController::class, 'getAll']);
 
     Route::post('models/getByBrandId', [CarModelsController::class, 'getByBrandId']);
     Route::post('categories/getByModelId', [CarCategoriesController::class, 'getByModelId']);
@@ -122,6 +124,12 @@ Route::prefix('/v1')->group(function () {
         Route::get('bookings/getAll', [BookingsController::class, 'getAll']);
         Route::post('bookings/getById', [BookingsController::class, 'getById']);
 
+        // Videos Routes
+        Route::post('videos/create', [VideosController::class, 'save']);
+        Route::post('videos/update', [VideosController::class, 'update']);
+        Route::post('videos/destroy', [VideosController::class, 'delete']);
+        Route::post('videos/getById', [VideosController::class, 'getById']);
+
         // orders Routes
         Route::get('orders/getAll', [OrdersController::class, 'getAll']);
         Route::post('orders/create', [OrdersController::class, 'save']);
@@ -129,7 +137,7 @@ Route::prefix('/v1')->group(function () {
         Route::post('orders/destroy', [OrdersController::class, 'delete']);
         Route::post('orders/getById', [OrdersController::class, 'getById']);
 
-        
+
 
         Route::post('auth/freelancer_logout', [AuthController::class, 'logout']);
         Route::post('auth/user_logout', [AuthController::class, 'logout']);
