@@ -22,6 +22,7 @@ return new class extends Migration
             $table->text('video_ar')->nullable();
             $table->text('video_en')->nullable();
             $table->integer('order')->nullable();
+            $table->tinyInteger('active')->default(0);
             $table->tinyInteger('status')->default(0);
             $table->timestamps();
         });
