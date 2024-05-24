@@ -239,7 +239,8 @@ class CarsController extends Controller
             ];
             return response()->json($response, 404);
         }
-        $data = Car::find($request->id)->update($request->all());
+        $car = Car::find($request->id);
+        $data = $car->update($request->all());
 
         $colorItemsArr = [];
         if(isset($request->colors)){
