@@ -269,6 +269,7 @@ class CarsController extends Controller
         $data = $car->update($request->all());
 
         $colorItemsArr = [];
+        $colorItemsIdsArr = [];
         if(isset($request->colors)){
             foreach ($request->colors as $item) {
                 $itemId = -1;
@@ -282,10 +283,15 @@ class CarsController extends Controller
                 $colorItem->images = $item['images'];
                 $colorItem->order = $item['order'];
                 $colorItem->car_id = $request->id;
-
                 $colorItem->save();
+
+                array_push($colorItemsIdsArr ,$colorItem->id);
                 // array_push($colorItemsArr ,$colorItem);
             }
+
+            // delete non exist ids 
+            CarColor::whereNotIn('id', $colorItemsIdsArr)->delete();
+
             // $car->colors()->delete();
             // $car->colors()->saveMany($colorItemsArr);
         }
