@@ -5,6 +5,7 @@ namespace App\Http\Controllers\v1;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Car;
+use App\Models\CarColor;
 use Validator;
 use App\Models\Category;
 use DB;
@@ -239,6 +240,24 @@ class CarsController extends Controller
             return response()->json($response, 404);
         }
         $data = Car::find($request->id)->update($request->all());
+
+        $colorItemsArr = [];
+        if(isset($request->colors)){
+            foreach ($request->colors as $item) {
+                $colorItem = new CarColor();
+                $orderItem->title_ar = $item['title_ar'];
+                $orderItem->title_ar = $item['title_en'];
+                $orderItem->code = $item['code'];
+                $orderItem->color_code = $item['color_code'];
+                $orderItem->images = $item['images'];
+                $orderItem->order = $item['order'];
+                $orderItem->car_id = $data->id;
+                array_push($colorItemsArr ,$orderItem);
+            }
+            $car->colors()->sync($colorItemsArr);
+        }
+
+        $car->refresh();
 
         if (is_null($data)) {
             $response = [
