@@ -245,14 +245,14 @@ class CarsController extends Controller
         if(isset($request->colors)){
             foreach ($request->colors as $item) {
                 $colorItem = new CarColor();
-                $orderItem->title_ar = $item['title_ar'];
-                $orderItem->title_ar = $item['title_en'];
-                $orderItem->code = $item['code'];
-                $orderItem->color_code = $item['color_code'];
-                $orderItem->images = $item['images'];
-                $orderItem->order = $item['order'];
-                $orderItem->car_id = $data->id;
-                array_push($colorItemsArr ,$orderItem);
+                $colorItem->title_ar = $item['title_ar'];
+                $colorItem->title_ar = $item['title_en'];
+                $colorItem->code = $item['code'];
+                $colorItem->color_code = $item['color_code'];
+                $colorItem->images = $item['images'];
+                $colorItem->order = $item['order'];
+                $colorItem->car_id = $data->id;
+                array_push($colorItemsArr ,$colorItem);
             }
             $car->colors()->sync($colorItemsArr);
         }
