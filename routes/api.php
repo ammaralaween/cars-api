@@ -76,6 +76,7 @@ Route::prefix('/v1')->group(function () {
     Route::post('auth/user_register', [AuthController::class, 'user_register']);
     Route::post('auth/adminLogin', [AuthController::class, 'adminLogin']);
     Route::post('uploadImage', [AuthController::class, 'uploadImage']);
+    Route::post('uploadPdf', [AuthController::class, 'uploadPdf']);
     Route::post('auth/verifyEmailForReset', [AuthController::class, 'verifyEmailForReset']);
     Route::get('auth/firebaseauth', [AuthController::class, 'firebaseauth']);
 
@@ -140,7 +141,7 @@ Route::prefix('/v1')->group(function () {
         Route::post('videos/getById', [VideosController::class, 'getById']);
 
 
-        
+
         // orders Routes
         Route::get('orders/getAll', [OrdersController::class, 'getAll']);
         Route::post('orders/create', [OrdersController::class, 'save']);
