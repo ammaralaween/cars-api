@@ -30,28 +30,31 @@ class CarsController extends Controller
         $data = Car::create($request->all());
 
         $colorItemsArr = [];
+        $colorItemsIdsArr = [];
         if(isset($request->colors)){
             foreach ($request->colors as $item) {
-                if($item['id'] != null){
-                    $colorItem = CarColor::find($item['id']);
+                $itemId = -1;
+                if(isset($item['id'])){
+                    $itemId = $item['id'];
                 }
-                if($colorItem == null){
-                    $colorItem = new CarColor();
-                }
-                $colorItem->id = $item['id'];
+                $colorItem = CarColor::firstOrNew(['id' =>  $itemId]);
                 $colorItem->title_ar = $item['title_ar'];
                 $colorItem->title_en = $item['title_en'];
                 $colorItem->code = $item['code'];
                 $colorItem->images = $item['images'];
                 $colorItem->order = $item['order'];
                 $colorItem->car_id = $request->id;
-
                 $colorItem->save();
+
+                array_push($colorItemsIdsArr ,$colorItem->id);
                 // array_push($colorItemsArr ,$colorItem);
             }
             // $car->colors()->delete();
             // $car->colors()->saveMany($colorItemsArr);
         }
+
+        // delete non exist ids 
+        CarColor::where('car_id', $request->id)->whereNotIn('id', $colorItemsIdsArr)->delete();
         $data->refresh();
 
         if (is_null($data)) {
@@ -293,7 +296,7 @@ class CarsController extends Controller
         }
 
         // delete non exist ids 
-        CarColor::whereNotIn('id', $colorItemsIdsArr)->delete();
+        CarColor::where('car_id', $request->id)->whereNotIn('id', $colorItemsIdsArr)->delete();
         $car->refresh();
 
         if (is_null($data)) {
