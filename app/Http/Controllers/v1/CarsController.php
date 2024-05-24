@@ -245,7 +245,12 @@ class CarsController extends Controller
         $colorItemsArr = [];
         if(isset($request->colors)){
             foreach ($request->colors as $item) {
-                $colorItem = new CarColor();
+                if($item['id'] != null){
+                    $colorItem = CarColor::find($item['id']);
+                }
+                if($colorItem == null){
+                    $colorItem = new CarColor();
+                }
                 $colorItem->id = $item['id'];
                 $colorItem->title_ar = $item['title_ar'];
                 $colorItem->title_en = $item['title_en'];
@@ -254,11 +259,7 @@ class CarsController extends Controller
                 $colorItem->order = $item['order'];
                 $colorItem->car_id = $request->id;
 
-                if($colorItem->id == null){
-                    $colorItem->create($item);
-                }else{
-                    $colorItem->update($item);
-                }
+                $colorItem->save();
                 // array_push($colorItemsArr ,$colorItem);
             }
             // $car->colors()->delete();
