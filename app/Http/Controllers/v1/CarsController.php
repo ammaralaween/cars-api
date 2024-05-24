@@ -28,6 +28,32 @@ class CarsController extends Controller
         }
 
         $data = Car::create($request->all());
+
+        $colorItemsArr = [];
+        if(isset($request->colors)){
+            foreach ($request->colors as $item) {
+                if($item['id'] != null){
+                    $colorItem = CarColor::find($item['id']);
+                }
+                if($colorItem == null){
+                    $colorItem = new CarColor();
+                }
+                $colorItem->id = $item['id'];
+                $colorItem->title_ar = $item['title_ar'];
+                $colorItem->title_en = $item['title_en'];
+                $colorItem->code = $item['code'];
+                $colorItem->images = $item['images'];
+                $colorItem->order = $item['order'];
+                $colorItem->car_id = $request->id;
+
+                $colorItem->save();
+                // array_push($colorItemsArr ,$colorItem);
+            }
+            // $car->colors()->delete();
+            // $car->colors()->saveMany($colorItemsArr);
+        }
+        $data->refresh();
+
         if (is_null($data)) {
             $response = [
             'data'=>$data,
