@@ -248,9 +248,9 @@ class CarsController extends Controller
                 $colorItem = new CarColor();
                 // $colorItem->id = $item['id'];
                 $colorItem->title_ar = $item['title_ar'];
-                $colorItem->title_ar = $item['title_en'];
+                $colorItem->title_en = $item['title_en'];
                 $colorItem->code = $item['code'];
-                // $colorItem->images = $item['images'];
+                $colorItem->images = $item['images'];
                 $colorItem->order = $item['order'];
                 $colorItem->car_id = $request->id;
                 array_push($colorItemsArr ,$colorItem);
