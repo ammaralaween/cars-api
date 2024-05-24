@@ -271,7 +271,7 @@ class CarsController extends Controller
         $colorItemsArr = [];
         if(isset($request->colors)){
             foreach ($request->colors as $item) {
-                if($item['id'] != null){
+                if(isset($item['id'])){
                     $colorItem = CarColor::find($item['id']);
                     $colorItem->id = $item['id'];
                 }
