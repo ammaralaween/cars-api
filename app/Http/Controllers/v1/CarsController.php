@@ -56,7 +56,7 @@ class CarsController extends Controller
             return response()->json($response, 404);
         }
 
-        $data = Car::find($request->id);
+        $data = Car::find($request->id)->with('colors');
         // if($data && $data->cate_id && $data->cate_id !=null){
         //     $cats = Category::where('id',$data->cate_id)->first();
         //     $data->web_cates_data = $cats;

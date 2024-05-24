@@ -140,7 +140,7 @@ Route::prefix('/v1')->group(function () {
         Route::post('videos/getById', [VideosController::class, 'getById']);
 
 
-
+        
         // orders Routes
         Route::get('orders/getAll', [OrdersController::class, 'getAll']);
         Route::post('orders/create', [OrdersController::class, 'save']);
