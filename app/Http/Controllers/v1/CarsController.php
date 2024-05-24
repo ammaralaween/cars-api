@@ -288,13 +288,12 @@ class CarsController extends Controller
                 array_push($colorItemsIdsArr ,$colorItem->id);
                 // array_push($colorItemsArr ,$colorItem);
             }
-
-            // delete non exist ids 
-            CarColor::whereNotIn('id', $colorItemsIdsArr)->delete();
-
             // $car->colors()->delete();
             // $car->colors()->saveMany($colorItemsArr);
         }
+
+        // delete non exist ids 
+        CarColor::whereNotIn('id', $colorItemsIdsArr)->delete();
         $car->refresh();
 
         if (is_null($data)) {
