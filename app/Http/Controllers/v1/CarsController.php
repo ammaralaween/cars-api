@@ -254,7 +254,8 @@ class CarsController extends Controller
                 $colorItem->car_id = $request->id;
                 array_push($colorItemsArr ,$colorItem);
             }
-            $car->colors()->sync($colorItemsArr);
+            // $car->colors()->delete();
+            $car->colors()->saveMany($colorItemsArr);
         }
         $car->refresh();
 
