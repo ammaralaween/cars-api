@@ -290,7 +290,7 @@ class AuthController extends Controller
         $file = $request->file('file');
         $file_uploaded_path = $file->store($uploadFolder, 'public');
         $uploadedImageResponse = array(
-            "image_name" => basename($file_uploaded_path),
+            "file_name" => basename($file_uploaded_path),
             "mime" => $file->getClientMimeType()
         );
         $response = [
