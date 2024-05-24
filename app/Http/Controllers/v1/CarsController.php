@@ -275,9 +275,9 @@ class CarsController extends Controller
                     $colorItem = CarColor::find($item['id']);
                     $colorItem->id = $item['id'];
                 }
-                if($colorItem == null){
+                if(!isset($colorItem)){
+                    $colorItem = new CarColor();
                 }
-                $colorItem = new CarColor();
 
                 $colorItem->title_ar = $item['title_ar'];
                 $colorItem->title_en = $item['title_en'];
