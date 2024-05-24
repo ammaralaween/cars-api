@@ -48,4 +48,9 @@ class Car extends Model
     {
       return $this->belongsTo(CarModel::class, 'category_id');
     }
+
+    public function colors()
+    {
+      return $this->hasMany(CarColor::class, 'car_id');
+    }
 }

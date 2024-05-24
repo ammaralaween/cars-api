@@ -273,6 +273,34 @@ class AuthController extends Controller
         return response()->json($response, 200);
     }
 
+    public function uploadImages(Request $request){
+        $validator = Validator::make($request->all(), [
+            'image' => 'required|image:jpeg,png,jpg,gif,svg|max:2048'
+        ]);
+        if ($validator->fails()) {
+            $response = [
+                'success' => false,
+                'message' => 'Validation Error.', $validator->errors(),
+                'status'=> 500
+            ];
+            return response()->json($response, 505);
+        }
+        Artisan::call('storage:link', []);
+        $uploadFolder = 'images';
+        $image = $request->file('image');
+        $image_uploaded_path = $image->store($uploadFolder, 'public');
+        $uploadedImageResponse = array(
+            "image_name" => basename($image_uploaded_path),
+            "mime" => $image->getClientMimeType()
+        );
+        $response = [
+            'data'=>$uploadedImageResponse,
+            'success' => true,
+            'status' => 200,
+        ];
+        return response()->json($response, 200);
+    }
+
     public function createFreelancerAccount(Request $request){
         $validator = Validator::make($request->all(), [
             'email' => 'required',

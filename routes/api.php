@@ -7,6 +7,7 @@ use App\Http\Controllers\v1\AuthController;
 use App\Http\Controllers\v1\CarBrandsController;
 use App\Http\Controllers\v1\CarModelsController;
 use App\Http\Controllers\v1\CarCategoriesController;
+use App\Http\Controllers\v1\CarColorsController;
 use App\Http\Controllers\v1\CarsController;
 use App\Http\Controllers\v1\BookingsController;
 use App\Http\Controllers\v1\VideosController;
@@ -81,11 +82,13 @@ Route::prefix('/v1')->group(function () {
     Route::get('brands/getAll', [CarBrandsController::class, 'getAll']);
     Route::get('models/getAll', [CarModelsController::class, 'getAll']);
     Route::get('categories/getAll', [CarCategoriesController::class, 'getAll']);
+    Route::get('colors/getAll', [CarColorsController::class, 'getAll']);
     Route::get('cars/getAll', [CarsController::class, 'getAll']);
     Route::get('videos/getAll', [VideosController::class, 'getAll']);
 
     Route::post('models/getByBrandId', [CarModelsController::class, 'getByBrandId']);
     Route::post('categories/getByModelId', [CarCategoriesController::class, 'getByModelId']);
+    Route::post('colors/getByCarId', [CarColorsController::class, 'getByCarId']);
     Route::post('cars/getByQuery', [CarsController::class, 'getByQuery']);
     Route::post('cars/calculateInstallment', [CarsController::class, 'calculateInstallment']);
 
@@ -113,6 +116,12 @@ Route::prefix('/v1')->group(function () {
         Route::post('categories/destroy', [CarCategoriesController::class, 'delete']);
         Route::post('categories/getById', [CarCategoriesController::class, 'getById']);
 
+        // Colors Routes
+        Route::post('colors/create', [CarColorsController::class, 'save']);
+        Route::post('colors/update', [CarColorsController::class, 'update']);
+        Route::post('colors/destroy', [CarColorsController::class, 'delete']);
+        Route::post('colors/getById', [CarColorsController::class, 'getById']);
+
         // Cars Routes
         Route::post('cars/create', [CarsController::class, 'save']);
         Route::post('cars/update', [CarsController::class, 'update']);
@@ -129,6 +138,8 @@ Route::prefix('/v1')->group(function () {
         Route::post('videos/update', [VideosController::class, 'update']);
         Route::post('videos/destroy', [VideosController::class, 'delete']);
         Route::post('videos/getById', [VideosController::class, 'getById']);
+
+
 
         // orders Routes
         Route::get('orders/getAll', [OrdersController::class, 'getAll']);
