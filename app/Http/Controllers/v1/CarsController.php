@@ -273,11 +273,11 @@ class CarsController extends Controller
             foreach ($request->colors as $item) {
                 if($item['id'] != null){
                     $colorItem = CarColor::find($item['id']);
+                    $colorItem->id = $item['id'];
                 }
                 if($colorItem == null){
                     $colorItem = new CarColor();
                 }
-                $colorItem->id = $item['id'];
                 $colorItem->title_ar = $item['title_ar'];
                 $colorItem->title_en = $item['title_en'];
                 $colorItem->code = $item['code'];
@@ -367,5 +367,4 @@ class CarsController extends Controller
         ];
         return response()->json($response, 200);
     }
-
 }
