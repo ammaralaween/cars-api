@@ -250,7 +250,7 @@ class CarsController extends Controller
                 $colorItem->code = $item['code'];
                 $colorItem->images = $item['images'];
                 $colorItem->order = $item['order'];
-                $colorItem->car_id = $data->id;
+                $colorItem->car_id = $request->id;
                 array_push($colorItemsArr ,$colorItem);
             }
             $car->colors()->sync($colorItemsArr);
