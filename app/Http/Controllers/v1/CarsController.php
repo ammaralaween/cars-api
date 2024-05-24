@@ -248,7 +248,6 @@ class CarsController extends Controller
                 $colorItem->title_ar = $item['title_ar'];
                 $colorItem->title_ar = $item['title_en'];
                 $colorItem->code = $item['code'];
-                $colorItem->color_code = $item['color_code'];
                 $colorItem->images = $item['images'];
                 $colorItem->order = $item['order'];
                 $colorItem->car_id = $data->id;
