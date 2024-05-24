@@ -255,7 +255,6 @@ class CarsController extends Controller
             }
             $car->colors()->sync($colorItemsArr);
         }
-
         $car->refresh();
 
         if (is_null($data)) {
