@@ -5,6 +5,8 @@ namespace App\Http\Controllers\v1;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Car;
+use App\Models\CarBrand;
+use App\Models\CarModel;
 use App\Models\CarColor;
 use Validator;
 use App\Models\Category;
@@ -93,10 +95,14 @@ class CarsController extends Controller
         }
 
         $data = Car::with('colors')->where('id', $request->id)->first();
-        // if($data && $data->cate_id && $data->cate_id !=null){
-        //     $cats = Category::where('id',$data->cate_id)->first();
-        //     $data->web_cates_data = $cats;
-        // }
+        if($data && $data->brand_id && $data->brand_id != null){
+            $cats = CarBrand::where('id',$data->brand_id)->first();
+            $data->brand = $cats;
+        }
+        if($data && $data->model_id && $data->model_id != null){
+            $cats = CarModel::where('id',$data->model_id)->first();
+            $data->model = $cats;
+        }
 
         $feats = $data->features()->get();
         $data->features_data = $feats;
