@@ -98,6 +98,9 @@ class CarsController extends Controller
         //     $data->web_cates_data = $cats;
         // }
 
+        $feats = $data->features()->get();
+        $data->features_data = $feats;
+
         if (is_null($data)) {
             $response = [
                 'success' => false,
@@ -155,6 +158,11 @@ class CarsController extends Controller
         }
 
         $data = $data->get();
+
+        foreach($data as $loop){
+            $feats = $data->features()->get();
+            $data->features_data = $feats;
+        }
 
         // if($data && $data->cate_id && $data->cate_id !=null){
         //     $cats = Category::where('id',$data->cate_id)->first();
@@ -309,6 +317,12 @@ class CarsController extends Controller
             $ids = explode(',',$request->features_ids);
             $car->features()->sync($ids);
         }
+
+        foreach($data as $loop){
+            $feats = $data->features()->get();
+            $data->features_data = $feats;
+        }
+
         $car->refresh();
 
         if (is_null($data)) {
@@ -360,15 +374,10 @@ class CarsController extends Controller
     public function getAll(){
         $data = Car::all();
         foreach($data as $loop){
-            // if($loop && $loop->cate_id && $loop->cate_id !=null){
-            //     $ids = explode(',',$loop->cate_id);
-            //     $cats = Category::WhereIn('id',$ids)->get();
-            //     $loop->web_cates_data = $cats;
-            // }
-            // if($loop && $loop->cid && $loop->cid !=null){
-            //     $loop->city_data = Cities::find($loop->cid);
-            // }
+            $feats = $data->features()->get();
+            $data->features_data = $feats;
         }
+
         if (is_null($data)) {
             $response = [
                 'success' => false,
