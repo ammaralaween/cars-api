@@ -160,7 +160,7 @@ class CarsController extends Controller
         $data = $data->get();
 
         foreach($data as $loop){
-            $feats = $data->features()->get();
+            $feats = $loop->features()->get();
             $data->features_data = $feats;
         }
 
@@ -372,9 +372,9 @@ class CarsController extends Controller
     }
 
     public function getAll(){
-        $data = Car::all();
+        $data = Car::orderBy('id')->get();
         foreach($data as $loop){
-            $feats = $data->features()->get();
+            $feats = $loop->features()->get();
             $data->features_data = $feats;
         }
 
