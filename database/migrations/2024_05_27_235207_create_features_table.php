@@ -13,9 +13,13 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::table('appointments', function (Blueprint $table) {
-            $table->string('lat')->nullable()->after('address');
-            $table->string('lng')->nullable()->after('lat');
+        Schema::create('features', function (Blueprint $table) {
+            $table->id();
+            $table->string('title_ar')->nullable();
+            $table->string('title_en')->nullable();
+            $table->tinyInteger('active')->default(0);
+            $table->integer('order')->default(0);
+            $table->timestamps();
         });
     }
 
@@ -26,8 +30,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::table('appointments', function (Blueprint $table) {
-            //
-        });
+        Schema::dropIfExists('features');
     }
 };

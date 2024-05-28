@@ -5,21 +5,22 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class ProductCategory extends Model
+class Feature extends Model
 {
     use HasFactory;
 
-    protected $table = 'product_categories';
+    protected $table = 'features';
 
-    public $timestamps = true; //by default timestamp false
+    public $timestamps = true; 
 
-    protected $fillable = ['name','cover','status','extra_field'];
+    protected $fillable = ['title_ar', 'title_en', 'active', 'order'];
 
     protected $hidden = [
         'updated_at', 'created_at',
     ];
 
     protected $casts = [
-        'status' => 'integer',
+        'active' => 'integer',
     ];
 }
+

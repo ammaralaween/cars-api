@@ -13,12 +13,12 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('provider_services', function (Blueprint $table) {
+        Schema::create('car_features', function (Blueprint $table) {
             $table->id();
-            $table->tinyInteger('status')->default(0);
-            $table->foreignId("provider_id")->nullable()->constrained('freelacer')->onDelete('cascade');
-            $table->foreignId("service_id")->nullable()->constrained('services')->onDelete('cascade');
-            $table->text('extra_field')->nullable();
+            $table->foreignId("car_id")->nullable()->constrained('cars')->onDelete('cascade');
+            $table->foreignId("feature_id")->nullable()->constrained('features')->onDelete('cascade');
+            $table->tinyInteger('active')->default(0);
+            $table->integer('order')->default(0);
             $table->timestamps();
         });
     }
@@ -30,6 +30,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('provider_services');
+        Schema::dropIfExists('car_features');
     }
 };
