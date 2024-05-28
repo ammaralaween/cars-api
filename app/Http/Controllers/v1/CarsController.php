@@ -262,7 +262,7 @@ class CarsController extends Controller
         $carPrice = $car->price;
         $downPayment = $request->down_payment;
         $monthsCount = $request->months;
-        $installmentFactor = 1;
+        $installmentFactor = isset($car->installment_factor) ? $car->installment_factor : 1 ;
 
         if ($downPayment * 4 < $carPrice){
             $response = [
@@ -274,11 +274,12 @@ class CarsController extends Controller
         }
 
         $remainPrice = $carPrice - $downPayment; // factor
-        $remainPrice  = $remainPrice  * 1;
+        $noOfYears = $monthsCount / 12 ;
+        $remainPrice  = $remainPrice  *  (1 + ($noOfYears * $installmentFactor)) ;
 
         $installment = 0;
         if($remainPrice > 0){
-            $installment = $remainPrice * ($monthsCount * $installmentFactor / 12) / $monthsCount;
+            $installment = $remainPrice/ $monthsCount;
             $installment = intval($installment);
         }
 
