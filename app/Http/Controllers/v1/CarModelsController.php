@@ -56,10 +56,10 @@ class CarModelsController extends Controller
         }
 
         $data = CarModel::find($request->id);
-        // if($data && $data->cate_id && $data->cate_id !=null){
-        //     $cats = Category::where('id',$data->cate_id)->first();
-        //     $data->web_cates_data = $cats;
-        // }
+        if($data && $data->brand_id && $data->brand_id != null){
+            $cats = CarBrand::where('id',$data->brand_id)->first();
+            $data->brand = $cats;
+        }
 
         if (is_null($data)) {
             $response = [
