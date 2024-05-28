@@ -130,7 +130,7 @@ class PagesController extends Controller
     }
     public function getAllPages()
     {
-        $data = Pages::all();
+        $data = Pages::where('status', 1)->get();
         if ($data) {
             $response = [
                 'data'=>$data,
