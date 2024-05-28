@@ -175,7 +175,7 @@ class CarsController extends Controller
 
         foreach($data as $loop){
             $feats = $loop->features()->get();
-            $data->features_data = $feats;
+            $loop->features_data = $feats;
         }
 
         // if($data && $data->cate_id && $data->cate_id !=null){
@@ -384,7 +384,7 @@ class CarsController extends Controller
         $data = Car::orderBy('id')->get();
         foreach($data as $loop){
             $feats = $loop->features()->get();
-            $data->features_data = $feats;
+            $loop->features_data = $feats;
         }
 
         if (is_null($data)) {
