@@ -204,8 +204,9 @@ class CarsController extends Controller
         $validator = Validator::make($request->all(), [
             'brand_id' => 'required',
             'model_id' => 'required',
+            'car_id' => 'required',
             // 'category_id' => 'required',
-            'year' => 'required',
+            // 'year' => 'required',
             // 'type' => 'required',
             'months' => 'required',
             'job' => 'required',
@@ -232,6 +233,10 @@ class CarsController extends Controller
 
         if (isset($request->category_id)){
             $data->where('category_id', $request->category_id);
+        }
+
+        if (isset($request->car_id)){
+            $data->where('id', $request->car_id);
         }
 
         if (isset($request->year)){
