@@ -318,11 +318,6 @@ class CarsController extends Controller
             $car->features()->sync($ids);
         }
 
-        foreach($data as $loop){
-            $feats = $data->features()->get();
-            $data->features_data = $feats;
-        }
-
         $car->refresh();
 
         if (is_null($data)) {
