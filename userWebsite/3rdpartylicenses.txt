@@ -1247,9 +1247,6 @@ MIT
 
 ngx-pagination
 
-ngx-paypal
-MIT
-
 ngx-skeleton-loader
 MIT
 
