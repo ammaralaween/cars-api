@@ -5,6 +5,7 @@ namespace App\Http\Controllers\v1;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\CarModel;
+use App\Models\CarBrand;
 use Validator;
 use App\Models\Category;
 use DB;
