@@ -23,9 +23,5 @@ class Feature extends Model
         'active' => 'integer',
     ];
 
-    public function features()
-    {
-      return $this->belongsToMany(Feature::class,'car_features', 'car_id', 'feature_id');
-    }
 }
 

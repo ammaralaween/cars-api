@@ -54,4 +54,9 @@ class Car extends Model
       return $this->hasMany(CarColor::class, 'car_id');
     }
 
+    public function features()
+    {
+      return $this->belongsToMany(Feature::class,'car_features', 'car_id', 'feature_id');
+    }
+
 }
