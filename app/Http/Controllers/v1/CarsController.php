@@ -53,6 +53,12 @@ class CarsController extends Controller
             // $car->colors()->saveMany($colorItemsArr);
         }
 
+        // save features
+        if($request->features_ids != null){
+            $ids = explode(',',$request->features_ids);
+            $data->features()->sync($ids);
+        }
+
         // delete non exist ids 
         CarColor::where('car_id', $request->id)->whereNotIn('id', $colorItemsIdsArr)->delete();
         $data->refresh();
@@ -297,7 +303,15 @@ class CarsController extends Controller
 
         // delete non exist ids 
         CarColor::where('car_id', $request->id)->whereNotIn('id', $colorItemsIdsArr)->delete();
+
+        // save features
+        if($request->features_ids != null){
+            $ids = explode(',',$request->features_ids);
+            $data->features()->sync($ids);
+        }
         $car->refresh();
+
+
 
         if (is_null($data)) {
             $response = [

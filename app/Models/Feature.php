@@ -22,5 +22,10 @@ class Feature extends Model
     protected $casts = [
         'active' => 'integer',
     ];
+
+    public function features()
+    {
+      return $this->belongsToMany(Feature::class,'car_features', 'car_id', 'feature_id');
+    }
 }
 
