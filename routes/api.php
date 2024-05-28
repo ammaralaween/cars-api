@@ -113,6 +113,7 @@ Route::prefix('/v1')->group(function () {
         Route::post('features/create', [FeaturesController::class, 'save']);
         Route::post('features/update', [FeaturesController::class, 'update']);
         Route::post('features/destroy', [FeaturesController::class, 'delete']);
+        Route::post('features/getById', [FeaturesController::class, 'getById']);
 
         // Colors Routes
         Route::post('colors/create', [CarColorsController::class, 'save']);
