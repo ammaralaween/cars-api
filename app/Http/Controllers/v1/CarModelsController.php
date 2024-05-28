@@ -91,11 +91,13 @@ class CarModelsController extends Controller
             return response()->json($response, 404);
         }
 
-        $data = CarModel::where('brand_id', $request->brand_id)->get();
-        // if($data && $data->cate_id && $data->cate_id !=null){
-        //     $cats = Category::where('id',$data->cate_id)->first();
-        //     $data->web_cates_data = $cats;
-        // }
+        $data = CarModel::where('brand_id', $request->brand_id);
+        if(isset($request->test_drive)){
+            $data->whereHas('cars', function ($query)  {
+                $query->where('cars.test_drive', '=', 1);
+            });
+        }
+        $data = $data->get();
 
         if (is_null($data)) {
             $response = [
