@@ -161,6 +161,10 @@ class CarsController extends Controller
             $data->where('condition', $request->condition);
         }
 
+        if (isset($request->test_drive)){
+            $data->where('test_drive', $request->test_drive);
+        }
+
         $data = $data->get();
 
         foreach($data as $loop){
