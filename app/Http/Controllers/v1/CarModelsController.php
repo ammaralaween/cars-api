@@ -180,14 +180,10 @@ class CarModelsController extends Controller
     public function getAll(){
         $data = CarModel::all();
         foreach($data as $loop){
-            // if($loop && $loop->cate_id && $loop->cate_id !=null){
-            //     $ids = explode(',',$loop->cate_id);
-            //     $cats = Category::WhereIn('id',$ids)->get();
-            //     $loop->web_cates_data = $cats;
-            // }
-            // if($loop && $loop->cid && $loop->cid !=null){
-            //     $loop->city_data = Cities::find($loop->cid);
-            // }
+            if($loop && $loop->brand_id && $loop->brand_id != null){
+                $cats = CarBrand::where('id',$loop->brand_id)->first();
+                $loop->brand = $cats;
+            }
         }
         if (is_null($data)) {
             $response = [
