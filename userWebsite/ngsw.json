@@ -1,6 +1,6 @@
 {
   "configVersion": 1,
-  "timestamp": 1716999252273,
+  "timestamp": 1716999794626,
   "index": "/index.html",
   "assetGroups": [
     {
@@ -214,7 +214,7 @@
     "/assets/homeicons/target.png": "9c174b82af4f2c6bf91b67814c887debada3c555",
     "/assets/homeicons/trust.png": "4019bc818ddcef51c0a00bbbd0f66f4edaa45578",
     "/assets/homeicons/wrench.png": "6a0f58563cdfeafed0e60233982543352d9bfd7d",
-    "/assets/i18n/ar.json": "823e619e7b88c85c6014fbdd83c5d3378b110259",
+    "/assets/i18n/ar.json": "daeeeb5d93a7e1fb72f6119d7682bf14faa270fc",
     "/assets/i18n/en.json": "88fd2098e5cfecc3ea414a0c133e9eed85679c98",
     "/assets/icon-white.png": "7986032cb254da538de8eb69210b0086bdb1c58c",
     "/assets/icon.png": "00b654dbd746a50efa6ba3309b5ecef221cc0a30",

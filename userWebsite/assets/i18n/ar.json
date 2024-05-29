@@ -165,7 +165,6 @@
     "Images": "الصور",
     "View": "رأي",
     "Overview": "ملخص",
-    "Gallery": "صالة عرض",
     "Opps.. nothing found": "عفوا .. لم يتم العثور على شيء",
     "Min.": "دقيقة.",
     "Descriptions": "الأوصاف",
@@ -343,7 +342,8 @@
     "Download the Brochure" : "تحميل الكتالوج",
     "Our News" : "اخبارنا",
     "Change Car" : "تغيير السيارة",
-    "Car" : "السيارة"
+    "Car" : "السيارة",
+    "Privacy" : "سياسة الخصوصية"
     
 
   }
