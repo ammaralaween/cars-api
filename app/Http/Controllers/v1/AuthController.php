@@ -1053,8 +1053,8 @@ class AuthController extends Controller
             'email' => 'required',
             'first_name'=>'required',
             'last_name'=>'required',
-            'mobile'=>'required',
-            'country_code'=>'required',
+            // 'mobile'=>'required',
+            // 'country_code'=>'required',
             'password' => 'required',
         ]);
         if ($validator->fails()) {
