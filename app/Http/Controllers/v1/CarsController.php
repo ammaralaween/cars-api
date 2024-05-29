@@ -156,7 +156,7 @@ class CarsController extends Controller
         }
 
         if (isset($request->year)){
-            $data->where('id', $request->car_id);
+            $data->where('year_of_manufacture', $request->year);
         }
 
         if (isset($request->type)){
