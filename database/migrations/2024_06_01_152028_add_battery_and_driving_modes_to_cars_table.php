@@ -16,7 +16,7 @@ return new class extends Migration
         Schema::table('cars', function (Blueprint $table) {
             $table->string('battery_capacity')->nullable()->after('installment_factor');
             $table->string('battery_distance')->nullable()->after('battery_capacity');
-            $table->string('drive_modes')->nullable()->after('drive_modes');
+            $table->string('drive_modes')->nullable();
         });
     }
 
