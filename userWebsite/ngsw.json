@@ -1,6 +1,6 @@
 {
   "configVersion": 1,
-  "timestamp": 1717317370382,
+  "timestamp": 1717317974943,
   "index": "/index.html",
   "assetGroups": [
     {
@@ -35,7 +35,7 @@
         "/971.6af3bf9c8b1e8076.js",
         "/favicon.ico",
         "/index.html",
-        "/main.19267f681e1b4bf5.js",
+        "/main.2b126db36ed540e0.js",
         "/manifest.webmanifest",
         "/polyfills.a22f2e744cf0ef70.js",
         "/runtime.1c63423c14156fe3.js",
@@ -310,8 +310,8 @@
     "/fa-solid-900.64d5644d62aa832c.woff2": "1979128e8ba1517d85f5e4ee505abf486c51557c",
     "/fa-solid-900.f418d876aec0af1a.ttf": "e3339400ef6214cfa077d003daed2bfa659e2956",
     "/favicon.ico": "5d82408ffd3274a88eea6adba8a639d3a95911c0",
-    "/index.html": "d05e75db8c60dbddeea8e1af3da09ae6b6576ab9",
-    "/main.19267f681e1b4bf5.js": "e3b39fec4ede13d985837ce60d49af96c42aeb42",
+    "/index.html": "63ecddde0f159a01785ad2bd1325c06b3e04e427",
+    "/main.2b126db36ed540e0.js": "ec767272c0279842d5c0f32ce2a9a4fccfbbb719",
     "/manifest.webmanifest": "cc2e79595c1564c460b2c0e7f920205bd83d2f93",
     "/owl.video.play.e3b436436832b027.png": "c0d64356ec2758cb280d183b4829c923e5ff61e5",
     "/polyfills.a22f2e744cf0ef70.js": "fc7ec5ee7371f32339ab0afd1b035410678324c3",
