@@ -326,7 +326,6 @@
     "Horse Power" : "حصان",
     "Engine Capacity" : "سعة المحرك",
     "Max Speed" : "أقصي سرعة",
-    "Fuel" : "الوقود",
     "Max Torque" : "اقصى عزم",
     "Transmission Type" : "نوع الفتيس",
     "Fuel Tank Capacity" : "سعة الوقود",
@@ -356,8 +355,7 @@
     "Price *": "السعر *",
     "Experience the Ease Revolution": "عيش في رفاهية الراحة",
     "Fuel": "وقود",
-    "Explore": "استكشف",
-    "": "",
-    "": ""
-
+    "Explore": "استكشف"
+ 
+    
   }
