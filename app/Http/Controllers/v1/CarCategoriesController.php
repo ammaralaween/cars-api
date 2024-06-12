@@ -55,10 +55,6 @@ class CarCategoriesController extends Controller
         }
 
         $data = CarCategory::find($request->id);
-        // if($data && $data->cate_id && $data->cate_id !=null){
-        //     $cats = Category::where('id',$data->cate_id)->first();
-        //     $data->web_cates_data = $cats;
-        // }
 
         if (is_null($data)) {
             $response = [
@@ -91,10 +87,6 @@ class CarCategoriesController extends Controller
         }
 
         $data = CarCategory::where('model_id', $request->model_id)->get();
-        // if($data && $data->cate_id && $data->cate_id !=null){
-        //     $cats = Category::where('id',$data->cate_id)->first();
-        //     $data->web_cates_data = $cats;
-        // }
 
         if (is_null($data)) {
             $response = [
@@ -175,16 +167,7 @@ class CarCategoriesController extends Controller
 
     public function getAll(){
         $data = CarCategory::all();
-        foreach($data as $loop){
-            // if($loop && $loop->cate_id && $loop->cate_id !=null){
-            //     $ids = explode(',',$loop->cate_id);
-            //     $cats = Category::WhereIn('id',$ids)->get();
-            //     $loop->web_cates_data = $cats;
-            // }
-            // if($loop && $loop->cid && $loop->cid !=null){
-            //     $loop->city_data = Cities::find($loop->cid);
-            // }
-        }
+
         if (is_null($data)) {
             $response = [
                 'success' => false,

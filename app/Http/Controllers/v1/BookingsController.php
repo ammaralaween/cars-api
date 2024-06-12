@@ -141,11 +141,6 @@ class BookingsController extends Controller
     public function getAll(){
         $data = Booking::orderBy('id' , 'DESC')->get();
         foreach($data as $loop){
-            // if($loop && $loop->cate_id && $loop->cate_id !=null){
-            //     $ids = explode(',',$loop->cate_id);
-            //     $cats = Category::WhereIn('id',$ids)->get();
-            //     $loop->web_cates_data = $cats;
-            // }
             if($loop && $loop->car_id && $loop->car_id !=null){
                 $loop->car = Car::find($loop->car_id);
             }

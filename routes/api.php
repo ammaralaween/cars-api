@@ -12,26 +12,15 @@ use App\Http\Controllers\v1\CarsController;
 use App\Http\Controllers\v1\FeaturesController;
 use App\Http\Controllers\v1\BookingsController;
 use App\Http\Controllers\v1\VideosController;
-use App\Http\Controllers\v1\OrdersController;
 
-use App\Http\Controllers\v1\PaymentsController;
 use App\Http\Controllers\v1\AddressController;
-use App\Http\Controllers\v1\PaytmPayController;
 use App\Http\Controllers\v1\SettingsController;
-use App\Http\Controllers\v1\AppointmentsController;
-use App\Http\Controllers\v1\OffersController;
-use App\Http\Controllers\v1\ProductOrdersController;
-use App\Http\Controllers\v1\ProductReviewsController;
 use App\Http\Controllers\v1\PagesController;
-use App\Http\Controllers\v1\ReferralController;
-use App\Http\Controllers\v1\ReferralCodesController;
 use App\Http\Controllers\v1\ChatRoomsController;
 use App\Http\Controllers\v1\ConversionsController;
 use App\Http\Controllers\v1\OtpController;
 use App\Http\Controllers\v1\ContactsController;
-use App\Http\Controllers\v1\FreelancerRequestController;
 use App\Http\Controllers\v1\FavouritesController;
-use App\Http\Controllers\v1\CommissionController;
 use App\Http\Controllers\v1\ComplaintsController;
 use App\Http\Controllers\v1\BlogsController;
 /*
@@ -138,14 +127,6 @@ Route::prefix('/v1')->group(function () {
         Route::post('videos/destroy', [VideosController::class, 'delete']);
         Route::post('videos/getById', [VideosController::class, 'getById']);
 
-        // orders Routes
-        Route::get('orders/getAll', [OrdersController::class, 'getAll']);
-        Route::post('orders/create', [OrdersController::class, 'save']);
-        Route::post('orders/update', [OrdersController::class, 'update']);
-        Route::post('orders/destroy', [OrdersController::class, 'delete']);
-        Route::post('orders/getById', [OrdersController::class, 'getById']);
-
-
         Route::post('auth/user_logout', [AuthController::class, 'logout']);
         Route::post('auth/store_logout', [AuthController::class, 'logout']);
 
@@ -196,29 +177,10 @@ Route::prefix('/v1')->group(function () {
         Route::post('address/update', [AddressController::class, 'update']);
         Route::post('address/delete', [AddressController::class, 'delete']);
 
-
-        // Offers Routes //
-
-        Route::get('offers/getAll', [OffersController::class, 'getAll']);
-        Route::get('offers/getStores', [OffersController::class, 'getStores']);
-        Route::post('offers/create', [OffersController::class, 'save']);
-        Route::post('offers/update', [OffersController::class, 'update']);
-        Route::post('offers/destroy', [OffersController::class, 'delete']);
-        Route::post('offers/getById', [OffersController::class, 'getById']);
-        Route::post('offers/updateStatus', [OffersController::class, 'updateStatus']);
-
-
         // Pages Routes
         Route::post('pages/getById', [PagesController::class, 'getById']);
         Route::get('pages/getAll', [PagesController::class, 'getAllPages']);
         Route::post('pages/update', [PagesController::class, 'update']);
-
-        Route::get('referral/getAll', [ReferralController::class, 'getAll']);
-        Route::post('referral/save', [ReferralController::class, 'save']);
-        Route::post('referral/update', [ReferralController::class, 'update']);
-
-        Route::post('referral/redeemReferral', [ReferralController::class, 'redeemReferral']);
-        Route::post('referralcode/getMyCode', [ReferralCodesController::class, 'getMyCode']);
 
         Route::post('chats/getChatRooms', [ChatRoomsController::class, 'getChatRooms']);
         Route::post('chats/createChatRooms', [ChatRoomsController::class, 'createChatRooms']);
@@ -241,9 +203,7 @@ Route::prefix('/v1')->group(function () {
         Route::post('complaints/registerNewComplaints', [ComplaintsController::class, 'save']);
     });
 
-
     Route::get('settings/getDefault', [SettingsController::class, 'getDefault']);
-    Route::get('offers/getActive', [OffersController::class, 'getActive']);
     Route::get('product_categories/for_user', [ProductCategoryController::class, 'getActive']);
     Route::post('product_sub_categories/getbycate', [ProductSubCategoryController::class, 'getFromCateId']);
     Route::post('products/getByCateAndSubCate', [ProductsController::class, 'getByCateAndSubCate']);
