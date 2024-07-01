@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\v1\AuthController;
 
 use App\Http\Controllers\v1\CarBrandsController;
+use App\Http\Controllers\v1\CarTypesController;
 use App\Http\Controllers\v1\CarModelsController;
 use App\Http\Controllers\v1\CarCategoriesController;
 use App\Http\Controllers\v1\CarColorsController;
@@ -62,6 +63,7 @@ Route::prefix('/v1')->group(function () {
 
     Route::get('brands/getAll', [CarBrandsController::class, 'getAll']);
     Route::get('models/getAll', [CarModelsController::class, 'getAll']);
+    Route::get('types/getAll', [CarTypesController::class, 'getAll']);
     Route::get('categories/getAll', [CarCategoriesController::class, 'getAll']);
     Route::get('features/getAll', [FeaturesController::class, 'getAll']);
     Route::get('colors/getAll', [CarColorsController::class, 'getAll']);
@@ -91,6 +93,12 @@ Route::prefix('/v1')->group(function () {
         Route::post('models/update', [CarModelsController::class, 'update']);
         Route::post('models/destroy', [CarModelsController::class, 'delete']);
         Route::post('models/getById', [CarModelsController::class, 'getById']);
+
+        // Types Routes
+        Route::post('types/create', [CarTypesController::class, 'save']);
+        Route::post('types/update', [CarTypesController::class, 'update']);
+        Route::post('types/destroy', [CarTypesController::class, 'delete']);
+        Route::post('types/getById', [CarTypesController::class, 'getById']);
 
         // Categories Routes
         Route::post('categories/create', [CarCategoriesController::class, 'save']);
