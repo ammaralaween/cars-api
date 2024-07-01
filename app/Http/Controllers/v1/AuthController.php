@@ -90,7 +90,8 @@ class AuthController extends Controller
         $emailValidation = User::where('email',$request->email)->first();
         if (is_null($emailValidation) || !$emailValidation) {
 
-            $matchThese = ['country_code' => $request->country_code, 'mobile' => $request->mobile];
+            // $matchThese = ['country_code' => $request->country_code, 'mobile' => $request->mobile];
+            $matchThese = ['email' => $request->email];
             $data = User::where($matchThese)->first();
             if (is_null($data) || !$data) {
                 $checkExistOrNot = User::where('type','=','admin')->first();
@@ -156,7 +157,9 @@ class AuthController extends Controller
         $emailValidation = User::where('email',$request->email)->first();
         if (is_null($emailValidation) || !$emailValidation) {
 
-            $matchThese = ['country_code' => $request->country_code, 'mobile' => $request->mobile];
+            // $matchThese = ['country_code' => $request->country_code, 'mobile' => $request->mobile];
+            $matchThese = ['email' => $request->email];
+
             $data = User::where($matchThese)->first();
             if (is_null($data) || !$data) {
 
@@ -1068,7 +1071,9 @@ class AuthController extends Controller
         $emailValidation = User::where('email',$request->email)->first();
         if (is_null($emailValidation) || !$emailValidation) {
 
-            $matchThese = ['country_code' => $request->country_code, 'mobile' => $request->mobile];
+            // $matchThese = ['country_code' => $request->country_code, 'mobile' => $request->mobile];
+            $matchThese = ['email' => $request->email];
+
             $data = User::where($matchThese)->first();
             if (is_null($data) || !$data) {
                 $user = User::create([
@@ -1119,17 +1124,12 @@ class AuthController extends Controller
         $data = User::find($request->id);
         if ($data) {
             $data->delete();
-            DB::table('address')->where('uid',$request->id)->delete();
-            DB::table('appointments')->where('uid',$request->id)->delete();
-            DB::table('complaints')->where('uid',$request->id)->delete();
-            DB::table('conversions')->where('sender_id',$request->id)->delete();
-            DB::table('chat_rooms')->where('sender_id',$request->id)->delete();
-            DB::table('chat_rooms')->where('receiver_id',$request->id)->delete();
-            DB::table('complaints')->where('uid',$request->id)->delete();
-            DB::table('favourite')->where('uid',$request->id)->delete();
-            DB::table('freelancer_reviews')->where('uid',$request->id)->delete();
-            DB::table('products_orders')->where('uid',$request->id)->delete();
-            DB::table('product_reviews')->where('uid',$request->id)->delete();
+            // DB::table('complaints')->where('uid',$request->id)->delete();
+            // DB::table('conversions')->where('sender_id',$request->id)->delete();
+            // DB::table('chat_rooms')->where('sender_id',$request->id)->delete();
+            // DB::table('chat_rooms')->where('receiver_id',$request->id)->delete();
+            // DB::table('complaints')->where('uid',$request->id)->delete();
+            // DB::table('favourite')->where('uid',$request->id)->delete();
             $response = [
                 'data'=>$data,
                 'success' => true,
