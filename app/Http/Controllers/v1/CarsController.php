@@ -106,7 +106,7 @@ class CarsController extends Controller
         }
         if($data && $data->type_id && $data->type_id != null){
             $types = CarType::where('id',$data->type_id)->first();
-            $data->types = $cats;
+            $data->type = $cats;
         }
 
         $feats = $data->features()->get();
