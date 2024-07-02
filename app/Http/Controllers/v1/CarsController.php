@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\Car;
 use App\Models\CarBrand;
 use App\Models\CarModel;
+use App\Models\CarType;
 use App\Models\CarColor;
 use Validator;
 use App\Models\Category;
@@ -103,6 +104,10 @@ class CarsController extends Controller
             $cats = CarModel::where('id',$data->model_id)->first();
             $data->model = $cats;
         }
+        if($data && $data->type_id && $data->type_id != null){
+            $types = CarType::where('id',$data->type_id)->first();
+            $data->types = $cats;
+        }
 
         $feats = $data->features()->get();
         $data->features_data = $feats;
@@ -147,6 +152,10 @@ class CarsController extends Controller
             $data->where('model_id', $request->model_id);
         }
 
+        if (isset($request->type_id)){
+            $data->where('type_id', $request->type_id);
+        }
+
         if (isset($request->category_id)){
             $data->where('category_id', $request->category_id);
         }
@@ -159,9 +168,9 @@ class CarsController extends Controller
             $data->where('year_of_manufacture', $request->year);
         }
 
-        if (isset($request->type)){
-            $data->where('type', $request->type);
-        }
+        // if (isset($request->type)){
+        //     $data->where('type', $request->type);
+        // }
 
         if (isset($request->condition)){
             $data->where('condition', $request->condition);
