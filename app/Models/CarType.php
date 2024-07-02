@@ -23,11 +23,6 @@ class CarType extends Model
         'active' => 'integer',
     ];
 
-    public function models()
-    {
-      return $this->hasMany(CarModel::class, 'type_id');
-    }
-
     public function cars()
     {
       return $this->hasMany(Car::class, 'type_id');

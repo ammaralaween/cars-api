@@ -44,6 +44,11 @@ class Car extends Model
       return $this->belongsTo(CarModel::class, 'model_id');
     }
 
+    public function type()
+    {
+      return $this->belongsTo(CarType::class, 'type_id');
+    }
+
     public function category()
     {
       return $this->belongsTo(CarCategory::class, 'category_id');
