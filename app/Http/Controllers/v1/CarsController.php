@@ -220,6 +220,7 @@ class CarsController extends Controller
             'months' => 'required',
             'job' => 'required',
             'down_payment' => 'required|integer',
+            // "currency" => "required"
         ]);
         if ($validator->fails()) {
             $response = [
@@ -267,8 +268,9 @@ class CarsController extends Controller
             return response()->json($response, 500);
         }
 
+        $currency = $request->currency;
         $job = $request->job;
-        $carPrice = $car->price;
+        $carPrice = $currency == "JD" ? $car->price_jd : $car->price_usd;
         $downPayment = $request->down_payment;
         $monthsCount = $request->months;
         $installmentFactor = isset($car->installment_factor) ? $car->installment_factor : 1 ;
