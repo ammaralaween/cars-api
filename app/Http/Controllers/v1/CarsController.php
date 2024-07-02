@@ -97,16 +97,16 @@ class CarsController extends Controller
 
         $data = Car::with('colors')->where('id', $request->id)->first();
         if($data && $data->brand_id && $data->brand_id != null){
-            $cats = CarBrand::where('id',$data->brand_id)->first();
-            $data->brand = $cats;
+            $brands = CarBrand::where('id',$data->brand_id)->first();
+            $data->brands = $cats;
         }
         if($data && $data->model_id && $data->model_id != null){
-            $cats = CarModel::where('id',$data->model_id)->first();
-            $data->model = $cats;
+            $models = CarModel::where('id',$data->model_id)->first();
+            $data->model = $models;
         }
         if($data && $data->type_id && $data->type_id != null){
             $types = CarType::where('id',$data->type_id)->first();
-            $data->type = $cats;
+            $data->type = $types;
         }
 
         $feats = $data->features()->get();
