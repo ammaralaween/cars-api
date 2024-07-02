@@ -15,8 +15,9 @@ class Car extends Model
 
     protected $fillable = ['title_ar', 'title_en', 'horse_power', 'max_torque', 'fuel_tank_capacity', 'fuel_type', 
     'seating_capacity', 'year_of_manufacture', 'engine_capacity', 'transmission_type', 'litre_100km', 'max_speed', 
-    'number_of_cylinder', 'trunk_size', 'price', 'images', 'brand_id', 'model_id', 'type_id', 'category_id','active',
+    'number_of_cylinder', 'trunk_size', 'price', 'price_usd', 'price_jd', 'images', 'brand_id', 'model_id', 'type_id', 'category_id','active',
     'type', 'condition', 'brochure', 'test_drive', 'installment_factor', 'battery_capacity', 'battery_distance', 'drive_modes'];
+
 
     protected $hidden = [
         'updated_at', 'created_at',
