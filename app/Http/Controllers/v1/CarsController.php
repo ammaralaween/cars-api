@@ -350,6 +350,8 @@ class CarsController extends Controller
         if($request->features_ids != null){
             $ids = explode(',',$request->features_ids);
             $car->features()->sync($ids);
+        }else{
+            $data->features()->sync([]);
         }
 
         $car->refresh();
