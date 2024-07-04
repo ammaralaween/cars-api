@@ -60,6 +60,8 @@ class CarsController extends Controller
         if($request->features_ids != null){
             $ids = explode(',',$request->features_ids);
             $data->features()->sync($ids);
+        }else{
+            $data->features()->delete();
         }
 
         // delete non exist ids 
