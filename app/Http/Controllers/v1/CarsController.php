@@ -351,7 +351,7 @@ class CarsController extends Controller
             $ids = explode(',',$request->features_ids);
             $car->features()->sync($ids);
         }else{
-            $data->features()->sync([]);
+            $car->features()->sync([]);
         }
 
         $car->refresh();
