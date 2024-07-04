@@ -13,7 +13,7 @@ class Feature extends Model
 
     public $timestamps = true; 
 
-    protected $fillable = ['title_ar', 'title_en', 'active', 'order'];
+    protected $fillable = ['title_ar', 'title_en', 'active', 'order', 'type'];
 
     protected $hidden = [
         'updated_at', 'created_at',
