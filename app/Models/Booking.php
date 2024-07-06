@@ -14,7 +14,7 @@ class Booking extends Model
     public $timestamps = true; 
 
     protected $fillable = ['phone', 'username', 'email', 'year', 'brand_id', 'model_id', 
-    'category_id', 'car_id', 'active', 'status'];
+    'category_id', 'car_id', 'date', 'active', 'status'];
 
     protected $hidden = [
         'updated_at', 'created_at',
