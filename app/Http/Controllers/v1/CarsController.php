@@ -287,7 +287,7 @@ class CarsController extends Controller
          $currency = $request->currency;
          $job = $request->job;
          $carPrice = $currency == "JD" ? $request->vehicle_price : $request->vehicle_price ;
-         $downPayment = $request->vehicle_price * $request->funding_ratio / 100;
+         $downPayment = $request->vehicle_price - $request->vehicle_price * $request->funding_ratio / 100;
          $monthsCount = $request->duration * 12;
 
          $fundingAgency = $request->funding_agency;
