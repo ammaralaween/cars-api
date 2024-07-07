@@ -298,6 +298,7 @@ class CarsController extends Controller
             $installmentFactor = 0.08;
          } 
        
+         /*
         if ($downPayment * 4 < $carPrice){
             $response = [
                 'success' => false,
@@ -306,6 +307,7 @@ class CarsController extends Controller
             ];
             return response()->json($response, 500);
         }
+        */
 
         $remainPrice = $carPrice - $downPayment; // factor
         $noOfYears = $monthsCount / 12 ;
