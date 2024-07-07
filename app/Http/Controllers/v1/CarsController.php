@@ -213,6 +213,7 @@ class CarsController extends Controller
 
     public function calculateInstallment(Request $request){
         $validator = Validator::make($request->all(), [
+            /*
             'brand_id' => 'required',
             'model_id' => 'required',
             'car_id' => 'required',
@@ -223,6 +224,7 @@ class CarsController extends Controller
             'job' => 'required',
             'down_payment' => 'required|integer',
             // "currency" => "required"
+            */
         ]);
         if ($validator->fails()) {
             $response = [
@@ -232,7 +234,7 @@ class CarsController extends Controller
             ];
             return response()->json($response, 404);
         }
-
+/*
         $data = Car::where('active', '1');
 
         if (isset($request->brand_id)){
@@ -277,6 +279,25 @@ class CarsController extends Controller
         $monthsCount = $request->months;
         $installmentFactor = isset($car->installment_factor) ? $car->installment_factor : 1 ;
 
+*/
+        /**
+         *  new logic
+         */
+
+         $currency = $request->currency;
+         $job = $request->job;
+         $carPrice = $currency == "JD" ? $request->vehicle_price : $request->vehicle_price ;
+         $downPayment = $request->vehicle_price * $request->funding_ratio / 100;
+         $monthsCount = $request->duration * 12;
+
+         $fundingAgency = $request->funding_agency;
+
+         if($fundingAgency == 'safwa'){
+            $installmentFactor = 0.09;
+         }else{
+            $installmentFactor = 0.08;
+         } 
+       
         if ($downPayment * 4 < $carPrice){
             $response = [
                 'success' => false,
