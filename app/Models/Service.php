@@ -9,7 +9,7 @@ class Service extends Model
 {
     use HasFactory;
 
-    protected $table = 'contacts';
+    protected $table = 'services';
 
     public $timestamps = true; //by default timestamp false
 
