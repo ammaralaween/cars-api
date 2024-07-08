@@ -137,7 +137,7 @@ class ServicesController extends Controller
     }
 
     public function getAll(){
-        $data = Service::all();
+        $data = Service::orderBy('id', 'DESC')->get();
         if (is_null($data)) {
             $response = [
                 'success' => false,
