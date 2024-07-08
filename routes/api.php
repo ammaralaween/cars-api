@@ -21,6 +21,7 @@ use App\Http\Controllers\v1\ChatRoomsController;
 use App\Http\Controllers\v1\ConversionsController;
 use App\Http\Controllers\v1\OtpController;
 use App\Http\Controllers\v1\ContactsController;
+use App\Http\Controllers\v1\ServicesController;
 use App\Http\Controllers\v1\FavouritesController;
 use App\Http\Controllers\v1\ComplaintsController;
 use App\Http\Controllers\v1\BlogsController;
@@ -168,7 +169,11 @@ Route::prefix('/v1')->group(function () {
 
         Route::get('contacts/getAll',[ContactsController::class, 'getAll'] );
         Route::post('contacts/update',[ContactsController::class, 'update'] );
-        Route::post('mails/replyContactForm',[ContactsController::class, 'replyContactForm']);
+        Route::post('mails/replyContactForm_services',[ContactsController::class, 'replyContactForm']);
+
+        Route::get('services/getAll',[ServicesController::class, 'getAll'] );
+        Route::post('services/update',[ServicesController::class, 'update'] );
+        Route::post('mails/replyContactForm',[ServicesController::class, 'replyContactForm']);
 
         // Blogs Routes
         Route::get('blogs/getAll', [BlogsController::class, 'getAll']);
@@ -225,6 +230,8 @@ Route::prefix('/v1')->group(function () {
 
     Route::post('contacts/create',[ContactsController::class, 'save'] );
     Route::post('sendMailToAdmin',[ContactsController::class, 'sendMailToAdmin']);
+    Route::post('services/create',[ServicesController::class, 'save'] );
+    Route::post('sendMailToAdmin_services',[ServicesController::class, 'sendMailToAdmin']);
     Route::get('cities/getHome', [CitiesController::class, 'getActiveCities']);
     Route::get('category/getHome', [CategoryController::class, 'getActiveItem']);
 
