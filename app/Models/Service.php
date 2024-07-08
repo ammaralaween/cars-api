@@ -13,7 +13,7 @@ class Service extends Model
 
     public $timestamps = true; //by default timestamp false
 
-    protected $fillable = ['name','email', 'phone', 'model', 'km', 'date', 'status','extra_field'];
+    protected $fillable = ['name','email', 'phone', 'model', 'km', 'date', 'active', 'status','extra_field'];
 
     protected $hidden = [
         'updated_at', 'created_at',
