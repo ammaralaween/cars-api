@@ -172,6 +172,7 @@ Route::prefix('/v1')->group(function () {
         Route::post('mails/replyContactForm_services',[ContactsController::class, 'replyContactForm']);
 
         Route::get('services/getAll',[ServicesController::class, 'getAll'] );
+        Route::post('services/destroy', [ServicesController::class, 'delete']);
         Route::post('services/update',[ServicesController::class, 'update'] );
         Route::post('mails/replyContactForm',[ServicesController::class, 'replyContactForm']);
 
