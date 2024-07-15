@@ -171,7 +171,7 @@ class CarsController extends Controller
         }
 
         if (isset($request->type)){
-            $data->where('type', $request->type);
+            $data->where('type_id', $request->type);
         }
 
         if (isset($request->condition)){
